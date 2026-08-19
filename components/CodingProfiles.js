@@ -12,8 +12,8 @@ function useCounter(target, initial = 0, inView, duration = 2000) {
 
     useEffect(() => {
         if (!inView) return;
-        
-        let start = count; 
+
+        let start = count;
         const distance = target - start;
         if (distance === 0) return;
 
@@ -244,9 +244,9 @@ export default function CodingProfiles() {
                         Competitive programming stats and contribution activity.
                     </p>
                 </div>
-                
-                <button 
-                    onClick={handleRefresh} 
+
+                <button
+                    onClick={handleRefresh}
                     disabled={cooldown > 0 || isRefreshing}
                     className={`btn ${cooldown > 0 ? 'btn--secondary' : 'btn--primary'}`}
                     style={{ opacity: cooldown > 0 ? 0.6 : 1, cursor: cooldown > 0 ? 'not-allowed' : 'pointer' }}
@@ -272,10 +272,10 @@ export default function CodingProfiles() {
                         </div>
                         <div className="profiles__stats">
                             {profile.stats.map((stat) => (
-                                <StatCard 
-                                    key={stat.id || stat.label} 
-                                    stat={hasLoaded ? stat : { ...stat, value: 0 }} 
-                                    inView={inView} 
+                                <StatCard
+                                    key={stat.id || stat.label}
+                                    stat={hasLoaded ? stat : { ...stat, value: 0 }}
+                                    inView={inView}
                                 />
                             ))}
                         </div>

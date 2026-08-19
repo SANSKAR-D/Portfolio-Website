@@ -27,7 +27,7 @@ const projects = [
     year: '2026',
     description: 'This very portfolio — a modern, animated Next.js site with dark mode, scroll animations, and minimalist aesthetic.',
     tags: ['Next.js', 'Framer Motion', 'CSS'],
-    live:'https://sanskar-gupta-portfolio.vercel.app/',
+    live: 'https://sanskar-gupta-portfolio.vercel.app/',
     github: 'https://github.com/SANSKAR-D/Portfolio-Website',
     image: '/computer.png'
   }
@@ -69,17 +69,17 @@ export default function Projects() {
                 <Image src={project.image} alt={project.title} width={500} height={312} className="projects__image" />
               </div>
             )}
-            
+
             <h3 className="projects__title">{project.title}</h3>
             {project.year && <p className="projects__year">{project.year}</p>}
             <p className="projects__desc">{project.description}</p>
-            
+
             <div className="projects__tags">
               {project.tags.map((tag) => (
                 <span key={tag} className="tag">{tag}</span>
               ))}
             </div>
-            
+
             <div className="projects__links">
               {project.github && (
                 <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="projects__link">

@@ -32,3 +32,10 @@ export default function Home() {
     </main>
   );
 }
+      </Scroll3DWrapper >
+  <Scroll3DWrapper>
+    <Contact />
+  </Scroll3DWrapper>
+    </main >
+  );
+}
