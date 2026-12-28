@@ -1,151 +1,210 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { HiAcademicCap, HiBriefcase, HiBadgeCheck } from 'react-icons/hi';
-import { FaExternalLinkAlt } from 'react-icons/fa';
+import { HiSearch, HiLightBulb, HiCode, HiChip, HiPaperAirplane } from 'react-icons/hi';
 
-const timeline = [
+const education = [
     {
-        type: 'education',
-        icon: <HiAcademicCap size={22} />,
-        title: 'B.Tech in Computer Science',
-        org: 'MNNIT Allahabad',
-        date: '2025 — Present',
-        description: 'Coursework in Data Structures, Algorithms, Operating Systems, and Database Management. SGPA: 9.14/10.',
+        title: 'B.Tech in Computer Science & Engineering',
+        org: 'MNNIT Allahabad (CGPA: 9.02/10)',
+        date: '2025 / PRESENT',
     },
     {
-        type: 'education',
-        icon: <HiAcademicCap size={22} />,
-        title: 'Higher Secondary (XII)',
+        title: 'Higher Secondary (XII), 93%',
         org: 'Modern Public School',
-        date: '2024 — 2025',
-        description: 'Science stream with Mathematics. Scored 93% in board examinations.',
+        date: '2024 / 2025',
+    },
+    {
+        title: 'Executive, Computer Coding Club',
+        org: 'MNNIT Allahabad',
+        date: '2026 / PRESENT',
+    },
+    {
+        title: 'AI/ML Analytics Team',
+        org: 'Business Strategy and Analytics Club, MNNIT',
+        date: '2026 / PRESENT',
     },
 ];
 
-const certifications = [
+const achievements = [
     {
-        title: 'Frontend Developer (React)',
-        subtitle: 'Certificate of Accomplishment',
-        issuer: 'HackerRank',
-        date: 'Issued Jun 2026',
-        credentialId: '2746EF02D8FB',
-        link: 'https://www.hackerrank.com/certificates/2746EF02D8FB',
-        skills: ['React.js', 'Front-End Development']
+        title: '1st Place, The Grand Overfit (ML Challenge)',
+        org: "CyberQuest '26 (Culrav & Avishkar, MNNIT Allahabad)",
+        date: '2026',
     },
     {
-        title: 'JavaScript (Intermediate)',
-        issuer: 'HackerRank',
-        date: 'Issued Jun 2026',
-        credentialId: 'CB6671B47DF7',
-        link: 'https://www.hackerrank.com/certificates/CB6671B47DF7',
-        skills: ['JavaScript']
+        title: '1st Place, Stack OverKill (Bug Finding)',
+        org: "CyberQuest '26 (Culrav & Avishkar, MNNIT Allahabad)",
+        date: '2026',
     },
     {
-        title: '3rd Position in Robotics Competition',
-        issuer: 'MNNIT Allahabad',
+        title: '4th / 150+ Teams, Webster, CodeSangam',
+        org: 'Computer Coding Club, MNNIT',
+        date: '2026',
+    },
+    {
+        title: "Best First Year Team, Turing's Playground",
+        org: 'Computer Coding Club, MNNIT',
         date: '2025',
-        skills: ['Robotics', 'Embedded Systems']
-    }
+    },
+    {
+        title: '3rd Position, Softathalon (DSA & Interview)',
+        org: 'Avishkar, MNNIT',
+        date: '2025',
+    },
+    {
+        title: '3rd Position, Trail Blitz (Line Follower Bot)',
+        org: 'Robomania, Avishkar, Robotics Club, MNNIT',
+        date: '2025',
+    },
+];
+
+const skills = [
+    'C++', 'PYTHON', 'SQL', 'HTML / CSS',
+    'REACT.JS', 'NEXT.JS', 'EXPRESS.JS', 'FASTAPI',
+    'LANGCHAIN', 'LANGGRAPH', 'FAISS', 'POSTGRESQL',
+    'MONGODB', 'GIT / GITHUB', 'DOCKER', 'OLLAMA',
+];
+
+const workProcess = [
+    {
+        step: '01',
+        icon: <HiSearch size={18} />,
+        title: 'DISCOVER',
+        desc: 'Understanding constraints, algorithmic complexity, and system requirements.',
+    },
+    {
+        step: '02',
+        icon: <HiLightBulb size={18} />,
+        title: 'ARCHITECT',
+        desc: 'Designing clean data models, retrieval pipelines, and API boundaries.',
+    },
+    {
+        step: '03',
+        icon: <HiCode size={18} />,
+        title: 'BUILD',
+        desc: 'Writing modular backend services, LLM agents, and responsive interfaces.',
+    },
+    {
+        step: '04',
+        icon: <HiChip size={18} />,
+        title: 'OPTIMIZE',
+        desc: 'Profiling latency, container isolation, and algorithmic efficiency.',
+    },
+    {
+        step: '05',
+        icon: <HiPaperAirplane size={18} />,
+        title: 'DELIVER',
+        desc: 'Testing edge cases and shipping reliable production software.',
+    },
 ];
 
 export default function Experience() {
     return (
-        <section className="section experience" id="experience">
+        <section className="section editorial-band" id="experience">
+            <div className="editorial-band__grid">
+                {/* Column 1: Education & Skills */}
+                <motion.div
+                    className="editorial-band__col"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-80px' }}
+                    transition={{ duration: 0.55 }}
+                >
+                    <h2 className="editorial-band__heading">EDUCATION &amp; SKILLS</h2>
+
+                    <div className="editorial-band__group">
+                        <h3 className="editorial-band__label">EDUCATION &amp; EXPERIENCE</h3>
+                        <div className="edu-list">
+                            {education.map((item) => (
+                                <div key={item.title} className="edu-list__item">
+                                    <div className="edu-list__main">
+                                        <p className="edu-list__title">{item.title}</p>
+                                        <p className="edu-list__org">{item.org}</p>
+                                    </div>
+                                    <span className="edu-list__date">{item.date}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="editorial-band__group">
+                        <h3 className="editorial-band__label">SKILLS</h3>
+                        <div className="skills-pill-grid">
+                            {skills.map((skill) => (
+                                <span key={skill} className="skills-pill">
+                                    {skill}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+                </motion.div>
+
+                {/* Column 2: Work Process */}
+                <motion.div
+                    className="editorial-band__col"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-80px' }}
+                    transition={{ duration: 0.55, delay: 0.1 }}
+                >
+                    <h2 className="editorial-band__heading">WORK PROCESS</h2>
+                    <div className="process-list">
+                        {workProcess.map((item) => (
+                            <div key={item.step} className="process-list__item">
+                                <span className="process-list__step">{item.step}</span>
+                                <span className="process-list__icon" aria-hidden="true">
+                                    {item.icon}
+                                </span>
+                                <div className="process-list__body">
+                                    <h3 className="process-list__title">{item.title}</h3>
+                                    <p className="process-list__desc">{item.desc}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </motion.div>
+
+                {/* Column 3: Crimson Editorial Quote Card */}
+                <motion.aside
+                    className="quote-card"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-80px' }}
+                    transition={{ duration: 0.55, delay: 0.2 }}
+                >
+                    <span className="quote-card__mark" aria-hidden="true">&ldquo;</span>
+                    <div>
+                        <p className="quote-card__text">
+                            Great engineering is not just how smart the model is, but how reliably the whole system works.
+                        </p>
+                        <p className="quote-card__signature">Sanskar</p>
+                    </div>
+                    <div className="quote-card__footer">
+                        <span>LET&apos;S CREATE SOMETHING GREAT TOGETHER.</span>
+                        <svg className="editorial-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+                        </svg>
+                    </div>
+                </motion.aside>
+            </div>
+
             <motion.div
+                className="editorial-band__achievements"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.6 }}
+                transition={{ duration: 0.55 }}
             >
-                <h2 className="section__heading">Experience & Education</h2>
-                <p className="section__subheading">
-                    My journey so far — milestones, roles, and certifications.
-                </p>
-            </motion.div>
-
-            <div className="timeline">
-                {timeline.map((item, i) => (
-                    <motion.div
-                        key={i}
-                        className={`timeline__item ${i % 2 === 0 ? 'timeline__item--left' : 'timeline__item--right'}`}
-                        initial={{ opacity: 0, x: i % 2 === 0 ? -40 : 40 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, margin: '-60px' }}
-                        transition={{ duration: 0.5, delay: i * 0.12 }}
-                    >
-                        <div className="timeline__dot">
-                            {item.icon}
-                        </div>
-                        <div className="timeline__card glass-card">
-                            <span className="timeline__date">{item.date}</span>
-                            <h3 className="timeline__title">{item.title}</h3>
-                            <p className="timeline__org">{item.org}</p>
-                            <p className="timeline__desc">{item.description}</p>
-                        </div>
-                    </motion.div>
-                ))}
-            </div>
-
-            {/* Certifications */}
-            <motion.div
-                className="certs"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-            >
-                <h3 className="certs__heading">
-                    <HiBadgeCheck size={24} /> Certifications
-                </h3>
-                <div className="certs__grid">
-                    {certifications.map((cert) => (
-                        <div key={cert.title} className="certs__card glass-card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}>
-                            <div style={{ width: '100%' }}>
-                                <h4 className="certs__title" style={{ marginBottom: '0.25rem' }}>
-                                    {cert.title}
-                                    {cert.subtitle && (
-                                        <span className="certs__subtitle" style={{ display: 'block', fontSize: 'var(--text-xs)', fontWeight: 'normal', opacity: 0.8, marginTop: '0.1rem' }}>
-                                            {cert.subtitle}
-                                        </span>
-                                    )}
-                                </h4>
-                                <p className="certs__issuer" style={{ margin: '0' }}>{cert.issuer}</p>
-                                <span className="certs__year" style={{ marginTop: '0.25rem', fontSize: 'var(--text-xs)' }}>{cert.date}</span>
-                                {cert.credentialId && (
-                                    <p className="certs__id" style={{ fontSize: 'var(--text-xs)', opacity: 0.7, margin: '0.25rem 0 0 0' }}>
-                                        Credential ID: <code style={{ color: 'var(--accent-secondary)' }}>{cert.credentialId}</code>
-                                    </p>
-                                )}
+                <h2 className="editorial-band__heading">ACHIEVEMENTS</h2>
+                <div className="achievements-grid">
+                    {achievements.map((item) => (
+                        <div key={item.title} className="edu-list__item">
+                            <div className="edu-list__main">
+                                <p className="edu-list__title">{item.title}</p>
+                                <p className="edu-list__org">{item.org}</p>
                             </div>
-                            
-                            {cert.skills && (
-                                <div className="certs__skills" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', justifyContent: 'center', margin: '0.5rem 0' }}>
-                                    {cert.skills.map((skill) => (
-                                        <span key={skill} className="tag" style={{ fontSize: '10px', padding: '0.15rem 0.4rem' }}>{skill}</span>
-                                    ))}
-                                </div>
-                            )}
-
-                            {cert.link && (
-                                <a 
-                                    href={cert.link} 
-                                    target="_blank" 
-                                    rel="noopener noreferrer" 
-                                    className="btn btn--secondary" 
-                                    style={{ 
-                                        padding: '0.4rem 0.8rem', 
-                                        fontSize: 'var(--text-xs)', 
-                                        display: 'inline-flex', 
-                                        alignItems: 'center', 
-                                        gap: '0.4rem',
-                                        marginTop: '0.5rem'
-                                    }}
-                                >
-                                    <span>Show credential</span>
-                                    <FaExternalLinkAlt size={10} />
-                                </a>
-                            )}
+                            <span className="edu-list__date">{item.date}</span>
                         </div>
                     ))}
                 </div>

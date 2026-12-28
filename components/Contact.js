@@ -2,16 +2,32 @@
 
 import { motion } from 'framer-motion';
 import { useState, useRef, useEffect, Suspense } from 'react';
-import { HiPaperAirplane } from 'react-icons/hi';
+import { HiPaperAirplane, HiOutlineMail, HiOutlineGlobeAlt, HiOutlineLocationMarker, HiArrowRight } from 'react-icons/hi';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
-import { HiOutlineMail } from 'react-icons/hi';
 import { Canvas } from '@react-three/fiber';
 import { useGLTF, OrbitControls } from '@react-three/drei';
 
-const socials = [
-    { icon: <FaGithub size={20} />, href: 'https://github.com/SANSKAR-D', label: 'GitHub' },
-    { icon: <FaLinkedinIn size={20} />, href: 'https://www.linkedin.com/in/sanskargupta-', label: 'LinkedIn' },
-    { icon: <HiOutlineMail size={20} />, href: 'mailto:sethsanskar@gmail.com', label: 'Email' },
+const contactRows = [
+    {
+        icon: <HiOutlineMail size={16} />,
+        text: 'sethsanskar@gmail.com',
+        href: 'mailto:sethsanskar@gmail.com',
+    },
+    {
+        icon: <FaGithub size={16} />,
+        text: 'github.com/SANSKAR-D',
+        href: 'https://github.com/SANSKAR-D',
+    },
+    {
+        icon: <FaLinkedinIn size={16} />,
+        text: 'linkedin.com/in/sanskargupta-',
+        href: 'https://www.linkedin.com/in/sanskargupta-',
+    },
+    {
+        icon: <HiOutlineLocationMarker size={16} />,
+        text: 'Prayagraj, India',
+        href: null,
+    },
 ];
 
 function PlanetModel() {
@@ -20,7 +36,7 @@ function PlanetModel() {
         <primitive
             object={scene}
             scale={1.8}
-            position={[0, 0.4, 0]}
+            position={[0, 0.3, 0]}
         />
     );
 }
@@ -33,9 +49,9 @@ function RotatingPlanet() {
             dpr={[1, 1.5]}
             gl={{ antialias: false, powerPreference: 'high-performance' }}
         >
-            <ambientLight intensity={0.8} />
-            <directionalLight position={[4, 6, 4]} intensity={1.6} color="#a78bfa" />
-            <pointLight position={[-4, -2, -4]} intensity={0.6} color="#6366f1" />
+            <ambientLight intensity={0.75} />
+            <directionalLight position={[4, 6, 4]} intensity={2.0} color="#d91e26" />
+            <pointLight position={[-4, -2, -4]} intensity={0.8} color="#f5f5f5" />
             <Suspense fallback={null}>
                 <PlanetModel />
             </Suspense>
@@ -43,13 +59,12 @@ function RotatingPlanet() {
                 enableZoom={false}
                 enablePan={false}
                 autoRotate
-                autoRotateSpeed={1.8}
+                autoRotateSpeed={1.6}
             />
         </Canvas>
     );
 }
 
-/* Only mount the WebGL canvas when the user scrolls near it */
 function LazyPlanet() {
     const ref = useRef(null);
     const [visible, setVisible] = useState(false);
@@ -79,7 +94,7 @@ function LazyPlanet() {
 
 export default function Contact() {
     const [form, setForm] = useState({ name: '', email: '', message: '' });
-    const [status, setStatus] = useState('idle'); // idle | sending | sent
+    const [status, setStatus] = useState('idle');
 
     const handleChange = (e) => {
         setForm({ ...form, [e.target.name]: e.target.value });
@@ -91,9 +106,7 @@ export default function Contact() {
         try {
             const res = await fetch('/api/contact', {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(form),
             });
 
@@ -115,26 +128,61 @@ export default function Contact() {
 
     return (
         <section className="section contact" id="contact">
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.6 }}
-            >
-                <h2 className="section__heading">Get In Touch</h2>
-                <p className="section__subheading">
-                    Have a project in mind or just want to say hi? Drop me a message!
-                </p>
-            </motion.div>
+            <div className="contact__editorial-grid">
+                {/* Left: Heading + Availability */}
+                <motion.div
+                    className="contact__intro"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-80px' }}
+                    transition={{ duration: 0.55 }}
+                >
+                    <h2 className="contact__heading">
+                        LET&apos;S WORK
+                        <br />
+                        TOGETHER
+                        <svg className="editorial-star editorial-star--inline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+                        </svg>
+                    </h2>
+                    <p className="contact__lead">
+                        I&apos;m currently open for internships, AI engineering roles, and collaborations. Let&apos;s build something impactful together.
+                    </p>
+                    <a href="mailto:sethsanskar@gmail.com" className="contact__availability-btn">
+                        <span className="contact__availability-arrow">
+                            <HiArrowRight size={14} />
+                        </span>
+                        <span>AVAILABLE FOR OPPORTUNITIES</span>
+                    </a>
 
-            <div className="contact__grid">
-                {/* ── Left: form + social icons below ── */}
+                    <div className="contact__rows">
+                        {contactRows.map((row) => (
+                            <div key={row.text} className="contact__row">
+                                <span className="contact__row-icon" aria-hidden="true">{row.icon}</span>
+                                {row.href ? (
+                                    <a
+                                        href={row.href}
+                                        target={row.href.startsWith('http') ? '_blank' : undefined}
+                                        rel={row.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                                        className="contact__row-link"
+                                    >
+                                        {row.text}
+                                    </a>
+                                ) : (
+                                    <span className="contact__row-text">{row.text}</span>
+                                )}
+                            </div>
+                        ))}
+                    </div>
+                </motion.div>
+
+                {/* Center: Direct Message Form */}
                 <motion.div
                     className="contact__left"
-                    initial={{ opacity: 0, x: -30 }}
-                    whileInView={{ opacity: 1, x: 0 }}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
+                    transition={{ duration: 0.55, delay: 0.1 }}
                 >
                     <form className="contact__form glass-card" onSubmit={handleSubmit}>
                         <div className="contact__field">
@@ -166,8 +214,8 @@ export default function Contact() {
                             <textarea
                                 id="message"
                                 name="message"
-                                rows="5"
-                                placeholder="Your message..."
+                                rows="4"
+                                placeholder="Tell me about your project or role..."
                                 value={form.message}
                                 onChange={handleChange}
                                 required
@@ -182,50 +230,31 @@ export default function Contact() {
                             {status === 'sending' ? (
                                 <span className="contact__spinner" />
                             ) : status === 'sent' ? (
-                                'Sent ✓'
+                                'Message Sent'
                             ) : (
                                 <>
-                                    <HiPaperAirplane size={18} />
+                                    <HiPaperAirplane size={16} />
                                     Send Message
                                 </>
                             )}
                         </motion.button>
                     </form>
-
-                    {/* Social links — now below the form */}
-                    <div className="contact__socials-row">
-                        <span className="contact__socials-label">Find me on</span>
-                        <div className="contact__social-links">
-                            {socials.map((s) => (
-                                <motion.a
-                                    key={s.label}
-                                    href={s.href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="contact__social-pill glass-card"
-                                    whileHover={{ y: -3, scale: 1.05 }}
-                                    transition={{ type: 'spring', stiffness: 400 }}
-                                    aria-label={s.label}
-                                >
-                                    {s.icon}
-                                    <span>{s.label}</span>
-                                </motion.a>
-                            ))}
-                        </div>
-                    </div>
                 </motion.div>
 
-                {/* ── Right: rotating 3D planet ── */}
+                {/* Right: 3D Planet Showcase */}
                 <motion.div
                     className="contact__planet"
-                    initial={{ opacity: 0, x: 30 }}
+                    initial={{ opacity: 0, x: 20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: 0.15 }}
                 >
                     <div className="contact__planet-glow" />
                     <LazyPlanet />
-                    <p className="contact__planet-label">Somewhere in the universe…</p>
+                    <p className="contact__planet-label">
+                        <HiOutlineGlobeAlt size={14} />
+                        <span>INTERACTIVE 3D • DRAG TO ORBIT</span>
+                    </p>
                 </motion.div>
             </div>
         </section>

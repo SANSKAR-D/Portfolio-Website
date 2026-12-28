@@ -67,18 +67,38 @@ export async function GET(request) {
       };
 
     } else if (platform === 'codeforces') {
-      const cfUserRes = await fetch(`https://codeforces.com/api/user.info?handles=${handle}`);
-      const cfUserData = await cfUserRes.json();
+      const [cfUserRes, cfRatingRes, cfStatusRes] = await Promise.all([
+        fetch(`https://codeforces.com/api/user.info?handles=${handle}`),
+        fetch(`https://codeforces.com/api/user.rating?handle=${handle}`),
+        fetch(`https://codeforces.com/api/user.status?handle=${handle}`),
+      ]);
+      const [cfUserData, cfRatingData, cfStatusData] = await Promise.all([
+        cfUserRes.json(),
+        cfRatingRes.json(),
+        cfStatusRes.json(),
+      ]);
+
       const cfRating = cfUserData?.result?.[0]?.rating || 0;
       const cfMaxRating = cfUserData?.result?.[0]?.maxRating || 0;
-
-      const cfRatingRes = await fetch(`https://codeforces.com/api/user.rating?handle=${handle}`);
-      const cfRatingData = await cfRatingRes.json();
+      const cfRank = cfUserData?.result?.[0]?.rank || '';
+      const cfMaxRank = cfUserData?.result?.[0]?.maxRank || '';
       const cfContests = cfRatingData?.result?.length || 0;
 
+      const solvedSet = new Set();
+      if (Array.isArray(cfStatusData?.result)) {
+        for (const sub of cfStatusData.result) {
+          if (sub.verdict === 'OK' && sub.problem) {
+            solvedSet.add(`${sub.problem.contestId || ''}-${sub.problem.index || sub.problem.name}`);
+          }
+        }
+      }
+
       result = {
+        solved: solvedSet.size,
         rating: cfRating,
         maxRating: cfMaxRating,
+        rank: cfRank,
+        maxRank: cfMaxRank,
         contests: cfContests
       };
     } else {
@@ -99,7 +119,7 @@ export async function GET(request) {
 
     return NextResponse.json({
       error: 'Failed to fetch data',
-      ...(platform === 'leetcode' ? { solved: 0, rating: 0, contests: 0 } : { rating: 0, maxRating: 0, contests: 0 })
+      ...(platform === 'leetcode' ? { solved: 0, rating: 0, contests: 0 } : { solved: 0, rating: 0, maxRating: 0, rank: '', maxRank: '', contests: 0 })
     }, { status: 500 });
   }
 }

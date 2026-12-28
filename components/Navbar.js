@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { HiMenu, HiX } from 'react-icons/hi';
 
 const navLinks = [
-    { label: 'Home', href: '#hero' },
     { label: 'About', href: '#about' },
     { label: 'Projects', href: '#projects' },
     { label: 'Profiles', href: '#profiles' },
@@ -23,7 +22,16 @@ export default function Navbar() {
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
-    const closeMobile = () => setMobileOpen(false);
+    const handleMobileNav = (e, href) => {
+        e.preventDefault();
+        setMobileOpen(false);
+        const target = document.querySelector(href);
+        if (target) {
+            setTimeout(() => {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 80);
+        }
+    };
 
     return (
         <motion.nav
@@ -33,8 +41,9 @@ export default function Navbar() {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
             <div className="navbar__inner">
-                <a href="#hero" className="navbar__logo">
-                    <span className="navbar__logo-name">Sanskar</span>
+                <a href="#hero" className="navbar__brand-meta">
+                    <span>AI ENGINEER</span>
+                    <span>COMPETITIVE PROGRAMMER</span>
                 </a>
 
                 <div className="navbar__links">
@@ -46,17 +55,24 @@ export default function Navbar() {
                 </div>
 
                 <div className="navbar__actions">
+                    <a href="#contact" className="navbar__status">
+                        <span>AVAILABLE FOR OPPORTUNITIES</span>
+                        <svg className="editorial-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+                        </svg>
+                    </a>
                     <button
+                        type="button"
                         className="navbar__hamburger"
-                        onClick={() => setMobileOpen(!mobileOpen)}
+                        onClick={() => setMobileOpen((prev) => !prev)}
                         aria-label="Toggle menu"
+                        aria-expanded={mobileOpen}
                     >
                         {mobileOpen ? <HiX size={24} /> : <HiMenu size={24} />}
                     </button>
                 </div>
             </div>
 
-            {/* Mobile Menu */}
             <AnimatePresence>
                 {mobileOpen && (
                     <motion.div
@@ -71,7 +87,7 @@ export default function Navbar() {
                                 key={link.href}
                                 href={link.href}
                                 className="navbar__mobile-link"
-                                onClick={closeMobile}
+                                onClick={(e) => handleMobileNav(e, link.href)}
                                 initial={{ x: -20, opacity: 0 }}
                                 animate={{ x: 0, opacity: 1 }}
                                 transition={{ delay: i * 0.07 }}

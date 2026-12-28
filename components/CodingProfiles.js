@@ -5,6 +5,8 @@ import { useRef, useState, useEffect, useCallback } from 'react';
 import { SiLeetcode, SiCodeforces } from 'react-icons/si';
 import { FaGithub } from 'react-icons/fa';
 import { HiRefresh } from 'react-icons/hi';
+import ActivityTerrain from '@/components/ActivityTerrain';
+import { cachedFetchJson } from '@/lib/clientCache';
 
 /* Animated counter hook */
 function useCounter(target, initial = 0, inView, duration = 2000) {
@@ -73,56 +75,31 @@ function StatCard({ stat, inView }) {
     );
 }
 
-/* GitHub-style contribution heatmap (real data) */
+/* GitHub-style 3D contribution terrain (real data) */
 function ContributionGraph() {
-    const [data, setData] = useState([]);
-    const [total, setTotal] = useState(0);
+    const [counts, setCounts] = useState([]);
+    const [endDate, setEndDate] = useState('');
 
     useEffect(() => {
-        fetch('https://github-contributions-api.jogruber.de/v4/SANSKAR-D?y=last')
-            .then(res => res.json())
-            .then(json => {
-                setTotal(json.total?.lastYear || 0);
-                // Group contributions into weeks (columns of 7 days)
-                const contributions = json.contributions || [];
-                const weeks = [];
-                for (let i = 0; i < contributions.length; i += 7) {
-                    weeks.push(contributions.slice(i, i + 7));
-                }
-                setData(weeks);
+        cachedFetchJson('https://github-contributions-api.jogruber.de/v4/SANSKAR-D?y=last')
+            .then((json) => {
+                const contributions = json?.contributions || [];
+                const recent = contributions.slice(-182);
+                setCounts(recent.map((c) => c.count || 0));
+                const last = recent.at(-1);
+                if (last?.date) setEndDate(last.date);
             })
             .catch(() => {
-                // Fallback to empty data
-                setData([]);
+                setCounts([]);
             });
     }, []);
 
     return (
-        <div className="profiles__graph glass-card">
-            <p className="profiles__graph-title">
-                <FaGithub size={20} /> {total} contributions in the last year
-            </p>
-            <div className="profiles__heatmap">
-                {data.map((week, wi) => (
-                    <div key={wi} className="profiles__heatmap-col">
-                        {week.map((day, di) => (
-                            <div
-                                key={di}
-                                className={`profiles__heatmap-cell profiles__heatmap-cell--${day.level}`}
-                                title={`${day.date}: ${day.count} contributions`}
-                            />
-                        ))}
-                    </div>
-                ))}
-            </div>
-            <div className="profiles__heatmap-legend">
-                <span>Less</span>
-                {[0, 1, 2, 3, 4].map((l) => (
-                    <div key={l} className={`profiles__heatmap-cell profiles__heatmap-cell--${l}`} />
-                ))}
-                <span>More</span>
-            </div>
-        </div>
+        <ActivityTerrain
+            data={counts}
+            endDate={endDate || undefined}
+            title="GitHub Activity (@SANSKAR-D)"
+        />
     );
 }
 
@@ -134,14 +111,13 @@ export default function CodingProfiles() {
     const [cooldown, setCooldown] = useState(0);
     const [hasLoaded, setHasLoaded] = useState(false);
 
-    const fetchStats = useCallback(async () => {
+    const fetchStats = useCallback(async (force = false) => {
         setIsRefreshing(true);
         try {
-            const [lcRes, cfRes] = await Promise.all([
-                fetch('/api/profiles?platform=leetcode&handle=sanskarguptadsa'),
-                fetch('/api/profiles?platform=codeforces&handle=Sanskar__g'),
+            const [lcData, cfData] = await Promise.all([
+                cachedFetchJson('/api/profiles?platform=leetcode&handle=sanskarguptadsa', { force }),
+                cachedFetchJson('/api/profiles?platform=codeforces&handle=Sanskar__g', { force }),
             ]);
-            const [lcData, cfData] = await Promise.all([lcRes.json(), cfRes.json()]);
 
             const newStats = [
                 {
@@ -218,7 +194,7 @@ export default function CodingProfiles() {
 
     const handleRefresh = () => {
         if (cooldown > 0 || isRefreshing) return;
-        fetchStats();
+        fetchStats(true);
     };
 
     // Format cooldown seconds to MM:SS

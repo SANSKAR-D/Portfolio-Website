@@ -1,4 +1,4 @@
-import { Inter, Bricolage_Grotesque } from 'next/font/google';
+import { Outfit, Syne, Oswald, Dancing_Script } from 'next/font/google';
 import './globals.css';
 import './components.css';
 import Navbar from '@/components/Navbar';
@@ -8,25 +8,41 @@ import ScrollToTop from '@/components/ScrollToTop';
 import ScrollProgress from '@/components/ScrollProgress';
 import Script from 'next/script';
 
-const inter = Inter({
+const outfit = Outfit({
   subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-body',
 });
 
-const bricolage = Bricolage_Grotesque({
+const syne = Syne({
   subsets: ['latin'],
+  weight: ['600', '700', '800'],
   display: 'swap',
-  variable: '--font-bricolage',
+  variable: '--font-syne',
+});
+
+const oswald = Oswald({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  display: 'swap',
+  variable: '--font-display',
+});
+
+const cursive = Dancing_Script({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  display: 'swap',
+  variable: '--font-cursive',
 });
 
 export const metadata = {
-  title: 'Sanskar Gupta — AI Engineer & Competitive Programmer',
+  title: 'Sanskar Gupta | AI Engineer & Competitive Programmer',
   description:
-    'Personal portfolio of Sanskar Gupta — an AI engineer and competitive programmer. Explore projects, coding profiles, and get in touch.',
+    'Personal portfolio of Sanskar Gupta, an AI engineer and competitive programmer. Explore projects, coding profiles, and get in touch.',
   keywords: ['developer', 'portfolio', 'ai', 'ai engineer', 'competitive programming', 'react', 'nextjs'],
   openGraph: {
-    title: 'Sanskar Gupta — AI Engineer',
+    title: 'Sanskar Gupta | AI Engineer',
     description: 'Explore my projects, coding profiles, and experience.',
     type: 'website',
   },
@@ -34,7 +50,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="dark" className={`${inter.variable} ${bricolage.variable}`}>
+    <html lang="en" data-theme="dark" className={`${outfit.variable} ${syne.variable} ${oswald.variable} ${cursive.variable}`}>
       <body>
         <Script 
           src="https://cloud.umami.is/script.js" 
