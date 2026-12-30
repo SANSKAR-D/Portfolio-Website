@@ -3,7 +3,8 @@ import { NextResponse } from 'next/server';
 // In-memory cache for development. In production, consider Redis or at least Vercel KV.
 const cache = {
   leetcode: { data: null, timestamp: 0 },
-  codeforces: { data: null, timestamp: 0 }
+  codeforces: { data: null, timestamp: 0 },
+  atcoder: { data: null, timestamp: 0 }
 };
 
 const CACHE_TTL = 3600 * 1000; // (1 hour)
@@ -101,6 +102,19 @@ export async function GET(request) {
         maxRank: cfMaxRank,
         contests: cfContests
       };
+    } else if (platform === 'atcoder') {
+      const historyRes = await fetch(`https://atcoder.jp/users/${encodeURIComponent(handle)}/history/json`);
+      const historyData = historyRes.ok ? await historyRes.json() : [];
+
+      const history = Array.isArray(historyData) ? historyData : [];
+      const rating = history.length > 0 ? (history[history.length - 1].NewRating || 0) : 0;
+      const maxRating = history.length > 0 ? Math.max(...history.map((c) => c.NewRating || 0)) : 0;
+
+      result = {
+        rating,
+        maxRating,
+        contests: history.length
+      };
     } else {
       return NextResponse.json({ error: 'Invalid platform' }, { status: 400 });
     }
@@ -117,9 +131,15 @@ export async function GET(request) {
       return NextResponse.json(cache[platform].data);
     }
 
+    const emptyByPlatform = {
+      leetcode: { solved: 0, rating: 0, contests: 0 },
+      codeforces: { solved: 0, rating: 0, maxRating: 0, rank: '', maxRank: '', contests: 0 },
+      atcoder: { solved: 0, rating: 0, maxRating: 0, contests: 0 },
+    };
+
     return NextResponse.json({
       error: 'Failed to fetch data',
-      ...(platform === 'leetcode' ? { solved: 0, rating: 0, contests: 0 } : { solved: 0, rating: 0, maxRating: 0, rank: '', maxRank: '', contests: 0 })
+      ...(emptyByPlatform[platform] || {})
     }, { status: 500 });
   }
 }

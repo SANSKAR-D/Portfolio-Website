@@ -20,7 +20,7 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.75, ease: [0.16, 1, 0.3, 1] } }
 };
 
-const roles = ['AI ENGINEER & COMPETITIVE PROGRAMMER', 'LLM & RAG ARCHITECT', 'SYSTEMS PROBLEM SOLVER'];
+const roles = ['SOFTWARE & AI DEVELOPER', 'LLM & RAG BUILDER', 'COMPETITIVE PROGRAMMER'];
 
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -167,6 +167,8 @@ export default function Hero() {
             src={heroImg}
             alt="Sanskar Gupta"
             className="hero__image"
+            draggable={false}
+            onContextMenu={(e) => e.preventDefault()}
             priority
           />
         </motion.div>

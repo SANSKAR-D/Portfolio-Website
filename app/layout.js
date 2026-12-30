@@ -5,7 +5,6 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Background from '@/components/Background';
 import ScrollToTop from '@/components/ScrollToTop';
-import ScrollProgress from '@/components/ScrollProgress';
 import Script from 'next/script';
 
 const outfit = Outfit({
@@ -37,12 +36,12 @@ const cursive = Dancing_Script({
 });
 
 export const metadata = {
-  title: 'Sanskar Gupta | AI Engineer & Competitive Programmer',
+  title: 'Sanskar Gupta | Developer & Competitive Programmer',
   description:
-    'Personal portfolio of Sanskar Gupta, an AI engineer and competitive programmer. Explore projects, coding profiles, and get in touch.',
-  keywords: ['developer', 'portfolio', 'ai', 'ai engineer', 'competitive programming', 'react', 'nextjs'],
+    'Personal portfolio of Sanskar Gupta, a software developer and competitive programmer building AI and full-stack systems. Explore projects, coding profiles, and get in touch.',
+  keywords: ['developer', 'portfolio', 'software developer', 'ai developer', 'competitive programming', 'react', 'nextjs'],
   openGraph: {
-    title: 'Sanskar Gupta | AI Engineer',
+    title: 'Sanskar Gupta | Developer & Competitive Programmer',
     description: 'Explore my projects, coding profiles, and experience.',
     type: 'website',
   },
@@ -59,7 +58,6 @@ export default function RootLayout({ children }) {
         />
         <Background />
         <Navbar />
-        <ScrollProgress />
         {children}
         <ScrollToTop />
         <Footer />

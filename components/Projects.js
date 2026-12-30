@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { FaGithub } from 'react-icons/fa';
 import { HiArrowRight, HiChevronLeft, HiChevronRight } from 'react-icons/hi';
@@ -43,6 +43,7 @@ const projects = [
 export default function Projects() {
   const [activeIndex, setActiveIndex] = useState(1);
   const [isMobile, setIsMobile] = useState(false);
+  const touchStartRef = useRef(null);
   const count = projects.length;
 
   useEffect(() => {
@@ -91,12 +92,30 @@ export default function Projects() {
       <div className="projects-carousel__wrap">
         <motion.div
           className="projects-carousel__stage"
-          drag="x"
+          drag={isMobile ? false : 'x'}
           dragConstraints={{ left: 0, right: 0 }}
           dragElastic={0.15}
           onDragEnd={(_, info) => {
             if (info.offset.x < -50 || info.velocity.x < -300) next();
             else if (info.offset.x > 50 || info.velocity.x > 300) prev();
+          }}
+          onTouchStart={(e) => {
+            if (!isMobile || e.touches.length !== 1) return;
+            touchStartRef.current = {
+              x: e.touches[0].clientX,
+              y: e.touches[0].clientY,
+            };
+          }}
+          onTouchEnd={(e) => {
+            if (!isMobile || !touchStartRef.current) return;
+            const touch = e.changedTouches[0];
+            const dx = touch.clientX - touchStartRef.current.x;
+            const dy = touch.clientY - touchStartRef.current.y;
+            touchStartRef.current = null;
+            if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) {
+              if (dx < 0) next();
+              else prev();
+            }
           }}
         >
           {projects.map((project, index) => {
@@ -116,8 +135,8 @@ export default function Projects() {
                   zIndex: isCenter ? 3 : 1,
                 }}
                 transition={{
-                  duration: 0.45,
-                  ease: [0.16, 1, 0.3, 1],
+                  duration: isMobile ? 0.28 : 0.45,
+                  ease: [0.22, 1, 0.36, 1],
                 }}
                 onClick={() => {
                   if (!isCenter) setActiveIndex(index);

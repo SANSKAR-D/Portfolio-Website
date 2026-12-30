@@ -175,6 +175,9 @@ export default function ActivityTerrain({
   data = [],
   endDate = new Date().toISOString().slice(0, 10),
   title = 'GitHub Contributions',
+  handle = '',
+  url = '',
+  icon = null,
   defaultFlat = false,
   className = '',
   ...props
@@ -600,27 +603,46 @@ export default function ActivityTerrain({
   return (
     <div {...props} className={`terrain-card glass-card ${className}`}>
       <div className="terrain-card__header">
-        <div className="terrain-card__meta">
-          <p className="terrain-card__title">{title}</p>
-          <p aria-live="polite" className="terrain-card__readout" title={readout}>
-            {readout}
-          </p>
+        <div className="terrain-card__identity">
+          {icon && <span className="profiles__card-icon">{icon}</span>}
+          <div className="terrain-card__meta">
+            <div className="terrain-card__title-row">
+              <p className="terrain-card__title">{title}</p>
+              {handle && <span className="profiles__card-handle">{handle}</span>}
+            </div>
+            <p aria-live="polite" className="terrain-card__readout" title={readout}>
+              {readout}
+            </p>
+          </div>
         </div>
-        <div className="terrain-card__toggle" role="group" aria-label="View mode">
-          {[
-            ['Flat', true],
-            ['Terrain', false],
-          ].map(([name, value]) => (
-            <button
-              key={name}
-              type="button"
-              aria-pressed={flat === value}
-              className={`terrain-card__toggle-btn ${flat === value ? 'terrain-card__toggle-btn--active' : ''}`}
-              onClick={() => flat !== value && setView(value)}
+        <div className="terrain-card__actions">
+          <div className="terrain-card__toggle" role="group" aria-label="View mode">
+            {[
+              ['Flat', true],
+              ['Terrain', false],
+            ].map(([name, value]) => (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={flat === value}
+                className={`terrain-card__toggle-btn ${flat === value ? 'terrain-card__toggle-btn--active' : ''}`}
+                onClick={() => flat !== value && setView(value)}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+          {url && (
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="profiles__card-link"
+              aria-label={`Open ${title} profile`}
             >
-              {name}
-            </button>
-          ))}
+              ↗
+            </a>
+          )}
         </div>
       </div>
 

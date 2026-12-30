@@ -146,7 +146,7 @@ export default function Contact() {
                         </svg>
                     </h2>
                     <p className="contact__lead">
-                        I&apos;m currently open for internships, AI engineering roles, and collaborations. Let&apos;s build something impactful together.
+                        I&apos;m currently open to internships, developer roles, and collaborations. Let&apos;s build something impactful together.
                     </p>
                     <a href="mailto:sethsanskar@gmail.com" className="contact__availability-btn">
                         <span className="contact__availability-arrow">
@@ -233,7 +233,7 @@ export default function Contact() {
                                 'Message Sent'
                             ) : (
                                 <>
-                                    <HiPaperAirplane size={16} />
+                                    <HiPaperAirplane size={14} />
                                     Send Message
                                 </>
                             )}

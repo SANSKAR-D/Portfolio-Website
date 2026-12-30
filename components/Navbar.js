@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HiMenu, HiX } from 'react-icons/hi';
 
@@ -14,11 +14,22 @@ const navLinks = [
 
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
+    const [hidden, setHidden] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
+    const lastScrollY = useRef(0);
 
     useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 40);
-        window.addEventListener('scroll', onScroll);
+        const onScroll = () => {
+            const y = window.scrollY;
+            setScrolled(y > 40);
+            if (y > 80 && y > lastScrollY.current + 6) {
+                setHidden(true);
+            } else if (y < lastScrollY.current - 6 || y <= 80) {
+                setHidden(false);
+            }
+            lastScrollY.current = y;
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
@@ -36,13 +47,13 @@ export default function Navbar() {
     return (
         <motion.nav
             className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}
-            initial={{ y: -80 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ y: -64 }}
+            animate={{ y: hidden && !mobileOpen ? '-100%' : 0 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
         >
             <div className="navbar__inner">
                 <a href="#hero" className="navbar__brand-meta">
-                    <span>AI ENGINEER</span>
+                    <span>SOFTWARE DEVELOPER</span>
                     <span>COMPETITIVE PROGRAMMER</span>
                 </a>
 
